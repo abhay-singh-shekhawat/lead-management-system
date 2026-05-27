@@ -6,7 +6,12 @@ const pool = new Pool({
 });
 
 const initDb = async () => {
-  const query = `
+  const grantQuery = `
+    GRANT USAGE ON SCHEMA public TO abhay;
+    GRANT CREATE ON SCHEMA public TO abhay;
+  `;
+  
+  const createTableQuery = `
     CREATE TABLE IF NOT EXISTS leads (
       id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
       name VARCHAR(255) NOT NULL,
@@ -19,10 +24,15 @@ const initDb = async () => {
   `;
   
   try {
-    await pool.query(query);
+    await pool.query(grantQuery);
+    await pool.query(createTableQuery);
     console.log('Database initialized');
   } catch (error) {
-    console.error('Database init error:', error);
+    if (error.code === '42501') {
+      console.log('Note: Ensure database user has proper permissions. Contact your database administrator.');
+    } else {
+      console.error('Database error:', error.message);
+    }
   }
 };
 
