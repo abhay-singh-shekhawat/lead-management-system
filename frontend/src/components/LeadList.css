@@ -1,0 +1,93 @@
+.lead-list {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.lead-list h3 {
+  margin-top: 0;
+  color: #333;
+}
+
+.no-leads {
+  text-align: center;
+  color: #666;
+  padding: 40px 20px;
+}
+
+.lead-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  background: #f9f9f9;
+}
+
+.lead-info h4 {
+  margin: 0 0 10px 0;
+  color: #333;
+}
+
+.lead-info p {
+  margin: 5px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.status {
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.status.interested {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.status.converted {
+  background: #e8f5e9;
+  color: #388e3c;
+}
+
+.status.not\ interested {
+  background: #ffebee;
+  color: #d32f2f;
+}
+
+.lead-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.lead-actions select,
+.delete-btn {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.lead-actions select {
+  background: white;
+}
+
+.lead-actions select:hover {
+  border-color: #999;
+}
+
+.delete-btn {
+  background: #d32f2f;
+  color: white;
+  border: none;
+}
+
+.delete-btn:hover {
+  background: #b71c1c;
+}
